@@ -1,7 +1,20 @@
+import { useFonts } from '@expo-google-fonts/eb-garamond';
 import { Tabs } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 
 export default function TabLayout() {
+  const [fontsLoaded] = useFonts({
+    EBGaramond: require('@expo-google-fonts/eb-garamond').EBGaramond_400Regular,
+    EBGaramondMedium: require('@expo-google-fonts/eb-garamond').EBGaramond_500Medium,
+    EBGaramondSemiBold: require('@expo-google-fonts/eb-garamond').EBGaramond_600SemiBold,
+    EBGaramondBold: require('@expo-google-fonts/eb-garamond').EBGaramond_700Bold,
+    EBGaramondItalic: require('@expo-google-fonts/eb-garamond').EBGaramond_400Regular_Italic,
+  });
+
+  if (!fontsLoaded) {
+    return null;
+  }
+
   return (
     <Tabs
       screenOptions={{

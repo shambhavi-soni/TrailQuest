@@ -1,41 +1,79 @@
-import { Text, View } from '@/components/Themed';
-import { StyleSheet } from 'react-native';
 
-export default function TabOneScreen() {
+import {
+  Image,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+export default function WorldScreen() {
   const steps = 3500;
   const goal = 10000;
-  const progress = steps / goal;
+  const progress = Math.min(steps / goal, 1);
 
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>TrailQuest</Text>
+      <StatusBar barStyle="light-content" />
 
-      <Text style={styles.subtitle}>
-        Your little everyday adventure.
-      </Text>
+      <Image
+        source={require('../../assets/environments/world-1.png')}
+        style={styles.backgroundImage}
+        resizeMode="contain"
+      />
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Today's adventure</Text>
+      <SafeAreaView style={styles.overlay} edges={['top']}>
 
-        <Text style={styles.steps}>{steps.toLocaleString()}</Text>
+        <View style={styles.header}>
+          <Text style={styles.logo}>✧ TrailQuest</Text>
 
-        <Text style={styles.description}>
-          Steps walked today
-        </Text>
+          <Text style={styles.greeting}>
+            Good evening, Wanderer.
+          </Text>
 
-        <View style={styles.progressBackground}>
-          <View
-            style={[
-              styles.progressFill,
-              { width: `${progress * 100}%` },
-            ]}
-          />
+          <Text style={styles.subtitle}>
+            The trails are waiting for you.
+          </Text>
         </View>
 
-        <Text style={styles.description}>
-          {Math.round(progress * 100)}% of your daily goal
+        <View style={styles.spacer} />
+
+        <View style={styles.journeyCard}>
+          <Text style={styles.cardLabel}>
+            ✦  TODAY'S JOURNEY
+          </Text>
+
+          <Text style={styles.steps}>
+            {steps.toLocaleString()}
+            <Text style={styles.goal}>
+              {' / '}{goal.toLocaleString()}
+            </Text>
+          </Text>
+
+          <Text style={styles.stepDescription}>
+            Steps travelled today
+          </Text>
+
+          <View style={styles.progressBackground}>
+            <View
+              style={[
+                styles.progressFill,
+                { width: `${progress * 100}%` },
+              ]}
+            />
+          </View>
+
+          <Text style={styles.cardFooter}>
+            {Math.round(progress * 100)}% of your daily expedition
+          </Text>
+        </View>
+
+        <Text style={styles.footer}>
+          ✧  Every step has a story  ✧
         </Text>
-      </View>
+
+      </SafeAreaView>
     </View>
   );
 }
@@ -43,46 +81,119 @@ export default function TabOneScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
-    justifyContent: 'center',
-  },
-  heading: {
-    fontSize: 32,
-    fontWeight: 'bold',
-  },
-  subtitle: {
-    fontSize: 15,
-    marginTop: 6,
-    marginBottom: 32,
-  },
-  card: {
-    padding: 24,
-    borderRadius: 20,
     backgroundColor: '#263C37',
-    gap: 12,
   },
-  cardTitle: {
-    color: '#D8D8AD',
-    fontSize: 15,
+
+  backgroundImage: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
   },
-  steps: {
+
+  overlay: {
+    flex: 1,
+    paddingHorizontal: 18,
+    paddingTop: 8,
+    paddingBottom: 12,
+  },
+
+  header: {
+    backgroundColor: 'rgba(31, 48, 44, 0.82)',
+    paddingHorizontal: 16,
+    paddingVertical: 13,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(214, 180, 106, 0.5)',
+  },
+
+  logo: {
+    color: '#E9C77E',
+    fontFamily: 'EBGaramondBold',
+    fontSize: 32,
+    marginBottom: 10,
+  },
+
+  greeting: {
     color: '#F1E8D5',
-    fontSize: 42,
-    fontWeight: 'bold',
+    fontFamily: 'EBGaramondSemiBold',
+    fontSize: 21,
   },
-  description: {
+
+  subtitle: {
     color: '#D8D8AD',
-    fontSize: 13,
+    fontFamily: 'EBGaramond',
+    fontSize: 17,
+    marginTop: 5,
   },
+
+  spacer: {
+    flex: 1,
+  },
+
+  journeyCard: {
+    width: '100%',
+    maxWidth: 520,
+    alignSelf: 'center',
+    backgroundColor: 'rgba(241, 232, 213, 0.96)',
+    padding: 17,
+    borderRadius: 17,
+    borderWidth: 1.5,
+    borderColor: '#C49A55',
+  },
+
+  cardLabel: {
+    color: '#65502F',
+    fontFamily: 'EBGaramondSemiBold',
+    fontSize: 15,
+    letterSpacing: 1.5,
+  },
+
+  steps: {
+    color: '#263C37',
+    fontFamily: 'EBGaramondBold',
+    fontSize: 39,
+    marginTop: 8,
+  },
+
+  goal: {
+    fontFamily: 'EBGaramond',
+    fontSize: 21,
+  },
+
+  stepDescription: {
+    color: '#65502F',
+    fontFamily: 'EBGaramond',
+    fontSize: 16,
+    marginTop: 2,
+    marginBottom: 13,
+  },
+
   progressBackground: {
-    height: 10,
-    backgroundColor: '#52665A',
+    height: 9,
+    backgroundColor: '#C9B995',
     borderRadius: 10,
     overflow: 'hidden',
   },
+
   progressFill: {
-    height: 10,
-    backgroundColor: '#E9B98C',
+    height: 9,
+    backgroundColor: '#789477',
     borderRadius: 10,
+  },
+
+  cardFooter: {
+    color: '#65502F',
+    fontFamily: 'EBGaramond',
+    fontSize: 16,
+    marginTop: 10,
+  },
+
+  footer: {
+    color: '#F1E8D5',
+    textAlign: 'center',
+    fontFamily: 'EBGaramondItalic',
+    fontSize: 16,
+    marginTop: 14,
+    letterSpacing: 1,
   },
 });
