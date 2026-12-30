@@ -58,7 +58,7 @@ export default function TabLayout() {
       />
 
       <Tabs.Screen
-        name="character"
+        name="characters"
         options={{
           title: 'Character',
           tabBarIcon: ({ color }) => (
